@@ -1,0 +1,15 @@
+# 项目依赖
+# 安装依赖: pip install -r requirements.txt
+
+# 核心依赖
+openai>=1.0.0
+python-dotenv>=1.0.0
+
+# 开发工具
+black>=23.0.0
+flake8>=6.0.0
+isort>=5.12.0
+
+# 测试框架
+pytest>=7.0.0
+pytest-cov>=4.1.0

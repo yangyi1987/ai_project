@@ -1,0 +1,52 @@
+{
+  "name": "agent-dome",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "npx tsx src/agent/agent7.ts",
+    "start": "nodemon --watch src --ext ts,json --ignore src/**/*.spec.ts --exec node --loader ts-node/esm src/index.ts",
+    "test": "nodemon --exec node --loader ts-node/esm src/agent/agent6.ts",
+    "mcp": "nodemon --exec node --loader ts-node/esm src/graph/agent/agent1.ts"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@types/dotenv": "^6.1.1",
+    "@types/node": "^20.11.0",
+    "nodemon": "^3.1.10",
+    "ts-node": "^10.9.2",
+    "tslib": "^2.8.1",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "@amap/amap-maps-mcp-server": "0.0.8",
+    "@chroma-core/default-embed": "^0.1.9",
+    "@chroma-core/openai": "^0.1.9",
+    "@langchain/anthropic": "^0.3.26",
+    "@langchain/community": "0.3.56",
+    "@langchain/core": "^0.3.72",
+    "@langchain/deepseek": "^0.1.0",
+    "@langchain/langgraph": "^0.2.3",
+    "@langchain/ollama": "^0.2.4",
+    "@langchain/openai": "^0.6.9",
+    "@langchain/tavily": "^0.1.5",
+    "@modelcontextprotocol/sdk": "^1.20.2",
+    "abort-controller": "^3.0.0",
+    "axios": "^1.7.7",
+    "chromadb": "^3.2.2",
+    "deepagents": "^1.8.3",
+    "dotenv": "^17.0.0",
+    "faiss-node": "^0.5.1",
+    "langchain": "^0.3.27",
+    "openai": "^6.17.0",
+    "playwright": "^1.55.0",
+    "puppeteer": "^24.21.0",
+    "zod": "^4.1.8"
+  }
+}

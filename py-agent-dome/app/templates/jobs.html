@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boss直聘职位搜索</title>
+    <style>
+        body {
+            font-family: 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f7fa;
+        }
+        h1 {
+            color: #00b38a;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .search-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        .search-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: flex-end;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #666;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button {
+            background-color: #00b38a;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #00a07a;
+        }
+        .job-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        .job-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            transition: transform 0.3s;
+        }
+        .job-card:hover {
+            transform: translateY(-5px);
+        }
+        .job-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .company-name {
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .salary {
+            color: #ff6b6b;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .meta-item {
+            background-color: #f5f7fa;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #666;
+        }
+        .job-desc {
+            font-size: 14px;
+            color: #666;
+            margin-top: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 10px;
+        }
+        .pagination button {
+            background-color: white;
+            color: #333;
+            border: 1px solid #ddd;
+            padding: 8px 15px;
+        }
+        .pagination button.active {
+            background-color: #00b38a;
+            color: white;
+            border-color: #00b38a;
+        }
+        .loading {
+            text-align: center;
+            padding: 20px;
+            font-size: 16px;
+            color: #666;
+        }
+        .error {
+            background-color: #fff0f0;
+            color: #e74c3c;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .no-results {
+            text-align: center;
+            padding: 40px 0;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>Boss直聘职位搜索</h1>
+    
+    <div class="search-container">
+        <div class="search-form">
+            <div class="form-group">
+                <label for="query">职位关键词</label>
+                <input type="text" id="query" placeholder="如：前端开发、Python工程师" value="前端开发">
+            </div>
+            <div class="form-group">
+                <label for="city">城市</label>
+                <select id="city">
+                    <option value="101020100">上海</option>
+                    <option value="101010100">北京</option>
+                    <option value="101280100">广州</option>
+                    <option value="101280600">深圳</option>
+                    <option value="101210100">杭州</option>
+                    <option value="101030100">天津</option>
+                    <option value="101110100">西安</option>
+                    <option value="101190400">苏州</option>
+                    <option value="101200100">武汉</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="page-size">每页显示</label>
+                <select id="page-size">
+                    <option value="10">10条</option>
+                    <option value="15" selected>15条</option>
+                    <option value="20">20条</option>
+                </select>
+            </div>
+            <div class="form-group" style="flex: 0 0 auto;">
+                <button id="search-btn">搜索</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="error-container" class="error" style="display: none;"></div>
+    
+    <div id="loading" class="loading" style="display: none;">正在加载数据...</div>
+    
+    <div id="job-container">
+        <div id="job-list" class="job-list"></div>
+        <div id="no-results" class="no-results" style="display: none;">没有找到相关职位</div>
+    </div>
+    
+    <div id="pagination" class="pagination"></div>
+    
+    <script>
+        // 当前页码
+        let currentPage = 1;
+        // 总页数
+        let totalPages = 1;
+        // 每页数量
+        let pageSize = 15;
+        // 总职位数
+        let totalJobs = 0;
+        
+        // DOM元素
+        const queryInput = document.getElementById('query');
+        const citySelect = document.getElementById('city');
+        const pageSizeSelect = document.getElementById('page-size');
+        const searchBtn = document.getElementById('search-btn');
+        const jobList = document.getElementById('job-list');
+        const loading = document.getElementById('loading');
+        const noResults = document.getElementById('no-results');
+        const pagination = document.getElementById('pagination');
+        const errorContainer = document.getElementById('error-container');
+        
+        // 页面加载完成后执行搜索
+        document.addEventListener('DOMContentLoaded', () => {
+            // 绑定搜索按钮点击事件
+            searchBtn.addEventListener('click', () => {
+                currentPage = 1;
+                searchJobs();
+            });
+            
+            // 绑定每页显示数量变化事件
+            pageSizeSelect.addEventListener('change', () => {
+                pageSize = parseInt(pageSizeSelect.value);
+                currentPage = 1;
+                searchJobs();
+            });
+            
+            // 初始搜索
+            searchJobs();
+            
+            // 加载城市列表
+            loadCities();
+        });
+        
+        /**
+         * 搜索职位
+         */
+        function searchJobs() {
+            // 获取搜索参数
+            const query = queryInput.value.trim();
+            const city = citySelect.value;
+            
+            // 参数验证
+            if (!query) {
+                showError('请输入职位关键词');
+                return;
+            }
+            
+            // 显示加载中
+            showLoading(true);
+            hideError();
+            
+            // 发送API请求
+            fetch(`/api/jobs/search?query=${encodeURIComponent(query)}&city=${city}&page=${currentPage}&size=${pageSize}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('网络请求失败');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // 处理响应数据
+                    if (data.code === 200) {
+                        renderJobs(data.data);
+                    } else {
+                        showError(data.message || '获取职位列表失败');
+                    }
+                })
+                .catch(error => {
+                    showError(error.message);
+                })
+                .finally(() => {
+                    showLoading(false);
+                });
+        }
+        
+        /**
+         * 加载城市列表
+         */
+        function loadCities() {
+            fetch('/api/jobs/cities')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.code === 200 && data.data) {
+                        // 清空现有选项
+                        citySelect.innerHTML = '';
+                        
+                        // 添加城市选项
+                        data.data.forEach(city => {
+                            const option = document.createElement('option');
+                            option.value = city.code;
+                            option.textContent = city.name;
+                            citySelect.appendChild(option);
+                        });
+                        
+                        // 默认选择上海
+                        citySelect.value = '101020100';
+                    }
+                })
+                .catch(error => {
+                    console.error('加载城市列表失败:', error);
+                });
+        }
+        
+        /**
+         * 渲染职位列表
+         * @param {Object} data - 职位数据
+         */
+        function renderJobs(data) {
+            // 清空现有内容
+            jobList.innerHTML = '';
+            
+            // 获取职位列表
+            const jobs = data.jobs || [];
+            totalJobs = data.total || 0;
+            
+            // 计算总页数
+            totalPages = Math.ceil(totalJobs / pageSize);
+            
+            // 判断是否有结果
+            if (jobs.length === 0) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+                
+                // 渲染职位卡片
+                jobs.forEach(job => {
+                    const jobCard = document.createElement('div');
+                    jobCard.className = 'job-card';
+                    
+                    jobCard.innerHTML = `
+                        <div class="job-title">${job.jobName || '未知职位'}</div>
+                        <div class="company-name">${job.companyName || '未知公司'}</div>
+                        <div class="salary">${job.salary || '薪资面议'}</div>
+                        <div class="job-meta">
+                            <span class="meta-item">${job.city || ''} ${job.district || ''}</span>
+                            <span class="meta-item">${job.experience || '经验不限'}</span>
+                            <span class="meta-item">${job.education || '学历不限'}</span>
+                        </div>
+                        <div class="job-meta">
+                            <span class="meta-item">${job.companySize || '规模未知'}</span>
+                            <span class="meta-item">${job.companyStage || '未知阶段'}</span>
+                        </div>
+                        ${job.jobDesc ? `<div class="job-desc">${job.jobDesc}</div>` : ''}
+                    `;
+                    
+                    jobList.appendChild(jobCard);
+                });
+            }
+            
+            // 渲染分页
+            renderPagination();
+        }
+        
+        /**
+         * 渲染分页控件
+         */
+        function renderPagination() {
+            pagination.innerHTML = '';
+            
+            // 如果总页数小于等于1，不显示分页
+            if (totalPages <= 1) {
+                return;
+            }
+            
+            // 添加上一页按钮
+            const prevBtn = document.createElement('button');
+            prevBtn.textContent = '上一页';
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    searchJobs();
+                }
+            });
+            pagination.appendChild(prevBtn);
+            
+            // 计算显示的页码范围
+            let startPage = Math.max(1, currentPage - 2);
+            let endPage = Math.min(totalPages, startPage + 4);
+            
+            // 调整起始页码
+            if (endPage - startPage < 4) {
+                startPage = Math.max(1, endPage - 4);
+            }
+            
+            // 添加页码按钮
+            for (let i = startPage; i <= endPage; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.textContent = i;
+                pageBtn.className = i === currentPage ? 'active' : '';
+                pageBtn.addEventListener('click', () => {
+                    currentPage = i;
+                    searchJobs();
+                });
+                pagination.appendChild(pageBtn);
+            }
+            
+            // 添加下一页按钮
+            const nextBtn = document.createElement('button');
+            nextBtn.textContent = '下一页';
+            nextBtn.disabled = currentPage === totalPages;
+            nextBtn.addEventListener('click', () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    searchJobs();
+                }
+            });
+            pagination.appendChild(nextBtn);
+        }
+        
+        /**
+         * 显示/隐藏加载中状态
+         * @param {boolean} show - 是否显示
+         */
+        function showLoading(show) {
+            loading.style.display = show ? 'block' : 'none';
+        }
+        
+        /**
+         * 显示错误信息
+         * @param {string} message - 错误信息
+         */
+        function showError(message) {
+            errorContainer.textContent = message;
+            errorContainer.style.display = 'block';
+        }
+        
+        /**
+         * 隐藏错误信息
+         */
+        function hideError() {
+            errorContainer.style.display = 'none';
+        }
+    </script>
+</body>
+</html>

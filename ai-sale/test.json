@@ -1,0 +1,1208 @@
+[
+  {
+    "name": "ks-crm-v2",
+    "cname": "ks-crm-v2",
+    "domain": [
+      {
+        "domain": "crm.kaishi.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "ks-crm-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "ks-crm-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "ks-crm.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "kaishi-crm-server-v2",
+    "cname": "kaishi-crm-server-v2",
+    "domain": [
+      {
+        "domain": "api.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "crm-react-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "crm.kaishi.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "emq-sender.cg-trade.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": false
+      },
+      {
+        "domain": "emq-sender.cg-trade.paas.idc",
+        "cluster": "paas_idc",
+        "type": "其他转发",
+        "use": false
+      },
+      {
+        "domain": "kaishi-crm-server-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "kaishi-crm-server-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "kaishi-crm-server.qxstock.paas.idc",
+        "cluster": "paas_idc",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "ks-crm-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "ks-crm.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "ks-oms.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "oms.kaishi.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "tech-home.qxstock.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "wxcp.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "kaishi-compliance-web-server-v2",
+    "cname": "kaishi-compliance-web-server-v2",
+    "domain": [
+      {
+        "domain": "compliance-web-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "hg.kaishi.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "kaishi-compliance-web-server-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "kaishi-compliance-web-server-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "ks-oms",
+    "cname": "凯石牛牛-运营管理后台-v2",
+    "domain": [
+      {
+        "domain": "ks-oms.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "ks-oms.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "oms.kaishi.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "user-app-server-v2",
+    "cname": "user-app-server-v2",
+    "domain": [
+      {
+        "domain": "api.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "opengw-app.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "user-app-server-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "user-app-server-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "user-message-center-v2",
+    "cname": "user-message-center-v2",
+    "domain": [
+      {
+        "domain": "api.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "ks-live-h5.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "user-message-center-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "user-message-center-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "oms-admin-server-v2",
+    "cname": "oms-admin-server-v2",
+    "domain": [
+      {
+        "domain": "ks-oms.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "oms-admin-server-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "oms-admin-server-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "oms.kaishi.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "tech-home.qxstock.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "compliance-web-v2",
+    "cname": "凯石牛牛-合规后台-v2",
+    "domain": [
+      {
+        "domain": "compliance-web-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "compliance-web-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "cscer.zjjrj.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": false
+      },
+      {
+        "domain": "cscer.zjjrj.paas.idc",
+        "cluster": "paas_idc",
+        "type": "其他转发",
+        "use": false
+      },
+      {
+        "domain": "hg.kaishi.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "ks-app-h5-v2",
+    "cname": "ks-app-h5-v2",
+    "domain": [
+      {
+        "domain": "ks-app-h5-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "ks-app-h5-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "statics-app.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "statics.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "ks-stock-quote-server-v2",
+    "cname": "ks-stock-quote-server-v2",
+    "domain": [
+      {
+        "domain": "api.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "ks-stock-quote-server-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "ks-stock-quote-server-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "ks-service-h5-v2",
+    "cname": "凯石服务H5-v2",
+    "domain": [
+      {
+        "domain": "ks-service-h5-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "ks-service-h5-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "statics.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "user-ws-v2",
+    "cname": "user-ws-v2",
+    "domain": [
+      {
+        "domain": "api.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "user-ws-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "user-ws-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "kaishi-ad-ms-v2",
+    "cname": "kaishi-ad-ms-v2",
+    "domain": [
+      {
+        "domain": "ad.kaishi.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "kaishi-ad-ms-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "kaishi-ad-ms-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "web-portal-kaishizq-v2",
+    "cname": "凯石证券官网v2",
+    "domain": [
+      {
+        "domain": "web-portal-kaishizq-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "web-portal-kaishizq-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "www.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "kaishi-public-server-v2",
+    "cname": "kaishi-public-server-v2",
+    "domain": [
+      {
+        "domain": "cmplusportal-64.cmfive.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": false
+      },
+      {
+        "domain": "cmplusportal-64.cmfive.paas.idc",
+        "cluster": "paas_idc",
+        "type": "其他转发",
+        "use": false
+      },
+      {
+        "domain": "kaishi-public-server-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "kaishi-public-server-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "www.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "wx-task-server-v2",
+    "cname": "企微v2-wx-task-server",
+    "domain": [
+      {
+        "domain": "wx-task-server-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "wx-task-server-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "kaishi-ad-admin-server-v2",
+    "cname": "kaishi-ad-admin-server-v2",
+    "domain": [
+      {
+        "domain": "ad.kaishi.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "kaishi-ad-admin-server-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "kaishi-ad-admin-server-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "kaishi-ad-ms-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "kaishi-ad-task-server-v2",
+    "cname": "kaishi-ad-task-server-v2",
+    "domain": [
+      {
+        "domain": "kaishi-ad-task-server-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "kaishi-ad-task-server-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "crm-brokerage-v2",
+    "cname": "crm-brokerage-v2",
+    "domain": [
+      {
+        "domain": "crm-brokerage-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "crm-brokerage-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "kaishi-ad-app-server-v2",
+    "cname": "kaishi-ad-app-server-v2",
+    "domain": [
+      {
+        "domain": "ad.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "api.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "dsafasad.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "hhfhdgad.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "ins-static-service.hlwbx.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": false
+      },
+      {
+        "domain": "ins-static-service.hlwbx.paas.idc",
+        "cluster": "paas_idc",
+        "type": "其他转发",
+        "use": false
+      },
+      {
+        "domain": "kaishi-ad-app-server-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "kaishi-ad-app-server-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "lsdjfhgad.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "ojeilwoad.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "statics.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "touliuad.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "uhdgsiad.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "ks-enterprise-wechat-h5-v2",
+    "cname": "凯石企业微信-h5-v2",
+    "domain": [
+      {
+        "domain": "api.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "ks-enterprise-wechat-h5-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "ks-enterprise-wechat-h5-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "statics.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "wxcp.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "kaishi-crm-app-server-v2",
+    "cname": "kaishi-crm-app-server-v2",
+    "domain": [
+      {
+        "domain": "api.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "kaishi-crm-app-server-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "kaishi-crm-app-server-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "www.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "wxcp.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "kaishi-stock-sub",
+    "cname": "kaishi-stock-sub",
+    "domain": [
+      {
+        "domain": "kaishi-stock-sub.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "kaishi-stock-sub.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "user-im-ws-v2",
+    "cname": "user-im-ws-v2",
+    "domain": [
+      {
+        "domain": "aisl-csaiwork01.ai-znsl.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": false
+      },
+      {
+        "domain": "aisl-csaiwork01.ai-znsl.paas.idc",
+        "cluster": "paas_idc",
+        "type": "其他转发",
+        "use": false
+      },
+      {
+        "domain": "api.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "user-im-ws-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "user-im-ws-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "ks-stock-quote-task",
+    "cname": "ks-stock-quote-task",
+    "domain": [
+      {
+        "domain": "ks-stock-quote-task.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "ks-stock-quote-task.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "ks-back-end",
+    "cname": "ks-back-end",
+    "domain": null
+  },
+  {
+    "name": "ks-stock-quote-base-server",
+    "cname": "ks-stock-quote-base-server",
+    "domain": null
+  },
+  {
+    "name": "wx-app-server-v2",
+    "cname": "企微v2-wx-app-server",
+    "domain": [
+      {
+        "domain": "api.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "wx-app-server-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "wx-app-server-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "wxcp.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "tech-home",
+    "cname": "tech-home",
+    "domain": null
+  },
+  {
+    "name": "ks-h5-v2",
+    "cname": "凯石-h5-v2",
+    "domain": [
+      {
+        "domain": "ks-h5-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "ks-h5-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "microloan-fix.jhjj.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "其他转发",
+        "use": false
+      },
+      {
+        "domain": "microloan-fix.jhjj.paas.idc",
+        "cluster": "paas_idc",
+        "type": "其他转发",
+        "use": false
+      },
+      {
+        "domain": "statics-h5.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "statics.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "ks-stock-quote-server",
+    "cname": "ks-stock-quote-server",
+    "domain": null
+  },
+  {
+    "name": "crm-react-v2",
+    "cname": "crm-react-v2",
+    "domain": [
+      {
+        "domain": "crm-react-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "crm-react-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "fe-h5-v2",
+    "cname": "fe-h5-v2",
+    "domain": [
+      {
+        "domain": "fe-h5-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "fe-h5-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "ks-enterprise-wechat-pc-v2",
+    "cname": "凯石企业微信-pc-v2",
+    "domain": [
+      {
+        "domain": "api.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "ks-enterprise-wechat-pc-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "ks-enterprise-wechat-pc-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "statics.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "wxcp.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "ks-srm-iss-front-v2",
+    "cname": "ks-srm-iss-front-v2",
+    "domain": [
+      {
+        "domain": "ks-srm-iss-front-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "ks-srm-iss-front-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "user-server-ws-v2",
+    "cname": "user-server-ws-v2",
+    "domain": [
+      {
+        "domain": "api.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "user-server-ws-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "user-server-ws-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "wx-cp-helper-ws-server-v2",
+    "cname": "企微助手v2-wx-cp-helper-ws-server",
+    "domain": [
+      {
+        "domain": "api.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "wx-cp-helper-ws-server-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "wx-cp-helper-ws-server-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "wxcp.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "wx-cp-helper-app-server-v2",
+    "cname": "企微助手v2-wx-cp-helper-app-server",
+    "domain": [
+      {
+        "domain": "api.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      },
+      {
+        "domain": "wx-cp-helper-app-server-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "wx-cp-helper-app-server-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "wxcp.kaishizq.com",
+        "cluster": "public_waiwang",
+        "type": "其他转发",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "wx-cp-helper-task-server-v2",
+    "cname": "企微助手v2-wx-cp-helper-task-server",
+    "domain": [
+      {
+        "domain": "wx-cp-helper-task-server-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "wx-cp-helper-task-server-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "kaishi-xxl-job-v2",
+    "cname": "kaishi-xxl-job-v2",
+    "domain": [
+      {
+        "domain": "kaishi-xxl-job-v2.ksfw-v2.paas.corp",
+        "cluster": "creditease.corp_new",
+        "type": "本服务",
+        "use": true
+      },
+      {
+        "domain": "kaishi-xxl-job-v2.ksfw-v2.paas.idc",
+        "cluster": "paas_idc",
+        "type": "本服务",
+        "use": true
+      }
+    ]
+  },
+  {
+    "name": "intention-analysis-document-process-server",
+    "cname": "intention-analysis-document-process-server",
+    "domain": null
+  },
+  {
+    "name": "gateway",
+    "cname": "gateway",
+    "domain": null
+  },
+  {
+    "name": "webpartne",
+    "cname": "web-partner",
+    "domain": null
+  },
+  {
+    "name": "ks-sentry",
+    "cname": "ks-sentry",
+    "domain": null
+  },
+  {
+    "name": "nxs-message-distributor",
+    "cname": "凯石推送服务",
+    "domain": null
+  },
+  {
+    "name": "ks-crm-react",
+    "cname": "ks-crm-react",
+    "domain": null
+  },
+  {
+    "name": "ks-nacos",
+    "cname": "ks-nacos",
+    "domain": null
+  },
+  {
+    "name": "eureka1",
+    "cname": "eureka1",
+    "domain": null
+  },
+  {
+    "name": "eureka",
+    "cname": "eureka",
+    "domain": null
+  },
+  {
+    "name": "styapi",
+    "cname": "strategy-api",
+    "domain": null
+  },
+  {
+    "name": "commonapi",
+    "cname": "common-api",
+    "domain": null
+  },
+  {
+    "name": "kaishi-public-server",
+    "cname": "kaishi-public-server",
+    "domain": null
+  },
+  {
+    "name": "qxstockres",
+    "cname": "qxstock-res",
+    "domain": null
+  },
+  {
+    "name": "usercenter-kafka",
+    "cname": "usercenter-kafka",
+    "domain": null
+  },
+  {
+    "name": "kaishi-wx-gateway",
+    "cname": "kaishi-wx-gateway",
+    "domain": null
+  },
+  {
+    "name": "wx-auth-web",
+    "cname": "wx-auth-web",
+    "domain": null
+  },
+  {
+    "name": "qm",
+    "cname": "qxstock-minio",
+    "domain": null
+  },
+  {
+    "name": "qxstock-service-task",
+    "cname": "qxstock-service-task",
+    "domain": null
+  },
+  {
+    "name": "nxs-openapi",
+    "cname": "nxs-openapi",
+    "domain": null
+  },
+  {
+    "name": "nxs-task-stock-portfolio",
+    "cname": "nxs-task-stock-portfolio",
+    "domain": null
+  }
+]

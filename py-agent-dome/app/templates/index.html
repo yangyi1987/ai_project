@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .container {
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .api-test {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 200px;
+        }
+        #result {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-height: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ title }}</h1>
+        <p>欢迎使用Python Web应用！这是一个使用Flask框架构建的简单演示。</p>
+        
+        <div class="api-test">
+            <h2>API测试</h2>
+            <p>测试 /api/hello 端点:</p>
+            <div>
+                <input type="text" id="nameInput" placeholder="输入你的名字">
+                <button onclick="callApi()">发送请求</button>
+            </div>
+            <div id="result">
+                <p>API响应将显示在这里...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function callApi() {
+            const name = document.getElementById('nameInput').value || '世界';
+            const resultDiv = document.getElementById('result');
+            
+            resultDiv.innerHTML = '<p>正在加载...</p>';
+            
+            fetch(`/api/hello?name=${encodeURIComponent(name)}`)
+                .then(response => response.json())
+                .then(data => {
+                    resultDiv.innerHTML = `
+                        <p><strong>状态:</strong> ${data.status}</p>
+                        <p><strong>消息:</strong> ${data.message}</p>
+                        <p><strong>时间:</strong> ${new Date().toLocaleString()}</p>
+                    `;
+                })
+                .catch(error => {
+                    resultDiv.innerHTML = `<p>错误: ${error.message}</p>`;
+                });
+        }
+    </script>
+</body>
+</html>
